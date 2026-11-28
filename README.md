@@ -13,14 +13,13 @@
 </div>
 
 <div align="center">
+  <a href="https://www.moss-ai.com/models/moss-tts-nano"><img src="https://img.shields.io/badge/MOSS%20AI-Website-blue?logo=internet-explorer" alt="MOSS AI Website"></a>
   <a href="https://clawhub.ai/luogao2333/moss-tts-voice"><img src="https://img.shields.io/badge/🦞_OpenClaw-Skills-8A2BE2" alt="OpenClaw"></a>
   <a href="https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Nano"><img src="https://img.shields.io/badge/Huggingface-Models-orange?logo=huggingface&amp"></a>
   <a href="https://modelscope.cn/models/openmoss/MOSS-TTS-Nano"><img src="https://img.shields.io/badge/ModelScope-Models-7B61FF?logo=modelscope&amp;logoColor=white"></a>
   <a href="https://openmoss.github.io/MOSS-TTS-Nano-Demo/"><img src="https://img.shields.io/badge/Blog-View-blue?logo=internet-explorer&amp"></a>
   <a href="https://arxiv.org/abs/2603.18090"><img src="https://img.shields.io/badge/Arxiv-2603.18090-red?logo=arxiv&amp"></a>
 
-  <a href="https://studio.mosi.cn/experiments/moss-tts-nano"><img src="https://img.shields.io/badge/AIStudio-Try-green?logo=internet-explorer&amp"></a>
-  <a href="https://studio.mosi.cn/docs/moss-tts-nano"><img src="https://img.shields.io/badge/API-Docs-00A3FF?logo=fastapi&amp"></a>
   <a href="https://x.com/Open_MOSS"><img src="https://img.shields.io/badge/Twitter-Follow-black?logo=x&amp"></a>
   <a href="https://discord.gg/Xf3aXddCjc"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&amp"></a>
   <a href="./assets/images/wechat.jpg"><img src="https://img.shields.io/badge/WeChat-Join-07C160?logo=wechat&amp;logoColor=white" alt="WeChat"></a>
@@ -30,7 +29,7 @@
 
 
 
-MOSS-TTS-Nano is an open-source **multilingual tiny speech generation model** from [MOSI.AI](https://mosi.cn/#hero) and the [OpenMOSS team](https://www.open-moss.com/). With only **0.1B parameters**, it is designed for **realtime speech generation**, can run directly on **CPU without a GPU**, and keeps the deployment stack simple enough for local demos, web serving, and lightweight product integration.
+MOSS-TTS-Nano is an open-source **multilingual tiny speech generation model** from [MOSS AI](https://www.moss-ai.com/) and [OpenMOSS](https://openmoss.ai/). With only **0.1B parameters**, it is designed for **realtime speech generation**, can run directly on **CPU without a GPU**, and keeps the deployment stack simple enough for local demos, web serving, and lightweight product integration.
 
 **Start here:** [Try the demo](https://huggingface.co/spaces/OpenMOSS-Team/MOSS-TTS-Nano) · [Run locally](#quickstart) · [ONNX CPU inference](#onnx-cpu-inference) · [Model weights](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Nano) · [Fine-tuning](finetuning/README.md)
 
@@ -430,7 +429,7 @@ For the same model, we control the bitrate by adjusting the number of RVQ codebo
   <img src="./assets/images/moss_tts_family.jpeg" width="85%" />
 </p>
 
-MOSS‑TTS Family is an open‑source **speech and sound generation model family** from [MOSI.AI](https://mosi.cn/#hero) and the [OpenMOSS team](https://www.open-moss.com/). It is designed for **high‑fidelity**, **high‑expressiveness**, and **complex real‑world scenarios**, covering stable long‑form speech, multi‑speaker dialogue, voice/character design, environmental sound effects, and real‑time streaming TTS.
+MOSS‑TTS Family is an open‑source **speech and sound generation model family** from [MOSS AI](https://www.moss-ai.com/) and [OpenMOSS](https://openmoss.ai/). It is designed for **high‑fidelity**, **high‑expressiveness**, and **complex real‑world scenarios**, covering stable long‑form speech, multi‑speaker dialogue, voice/character design, environmental sound effects, and real‑time streaming TTS.
 
 The family currently includes:
 
@@ -465,7 +464,7 @@ If you use the MOSS-TTS work in your research or product, please cite:
 ```bibtex
 @misc{openmoss2026mossttsnano,
   title={MOSS-TTS-Nano},
-  author={OpenMOSS Team},
+  author={OpenMOSS},
   year={2026},
   howpublished={GitHub repository},
   url={https://github.com/OpenMOSS/MOSS-TTS-Nano}
