@@ -9,7 +9,7 @@ description = "Open-source realtime multilingual tiny TTS from OpenMOSS."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
-  { name = "OpenMOSS Team" },
+  { name = "OpenMOSS" },
 ]
 dependencies = [
   "numpy>=1.24",
@@ -26,7 +26,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/OpenMOSS/MOSS-TTS-Nano"
 Repository = "https://github.com/OpenMOSS/MOSS-TTS-Nano"
-Documentation = "https://studio.mosi.cn/docs/moss-tts-nano"
+Documentation = "https://www.moss-ai.com/models/moss-tts-nano"
 
 [project.scripts]
 moss-tts-nano = "moss_tts_nano.cli:main"

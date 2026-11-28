@@ -13,13 +13,12 @@
 </div>
 
 <div align="center">
+  <a href="https://www.moss.cn/models/moss-tts-nano"><img src="https://img.shields.io/badge/%E6%A8%A1%E6%80%9D%E6%99%BA%E8%83%BD-Website-blue?logo=internet-explorer" alt="模思智能 Website"></a>
   <a href="https://clawhub.ai/luogao2333/moss-tts-voice"><img src="https://img.shields.io/badge/🦞_OpenClaw-Skills-8A2BE2" alt="OpenClaw"></a>
   <a href="https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Nano"><img src="https://img.shields.io/badge/Huggingface-Models-orange?logo=huggingface&amp"></a>
   <a href="https://modelscope.cn/collections/OpenMOSS-Team/MOSS-TTS-Nano"><img src="https://img.shields.io/badge/ModelScope-Models-7B61FF?logo=modelscope&amp;logoColor=white"></a>
   <a href="https://openmoss.github.io/MOSS-TTS-Nano-Demo/"><img src="https://img.shields.io/badge/Blog-View-blue?logo=internet-explorer&amp"></a>
   <a href="https://arxiv.org/abs/2603.18090"><img src="https://img.shields.io/badge/Arxiv-2603.18090-red?logo=arxiv&amp"></a>
-  <a href="https://studio.mosi.cn/experiments/moss-tts-nano"><img src="https://img.shields.io/badge/AIStudio-Try-green?logo=internet-explorer&amp"></a>
-  <a href="https://studio.mosi.cn/docs/moss-tts-nano"><img src="https://img.shields.io/badge/API-Docs-00A3FF?logo=fastapi&amp"></a>
   <a href="https://x.com/Open_MOSS"><img src="https://img.shields.io/badge/Twitter-Follow-black?logo=x&amp"></a>
   <a href="https://discord.gg/Xf3aXddCjc"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&amp"></a>
   <a href="./assets/images/wechat.jpg"><img src="https://img.shields.io/badge/WeChat-Join-07C160?logo=wechat&amp;logoColor=white" alt="WeChat"></a>
@@ -27,7 +26,7 @@
 
 [English](README.md) | [简体中文](README_zh.md)
 
-MOSS-TTS-Nano 是来自 [MOSI.AI](https://mosi.cn/#hero) 和 [OpenMOSS 团队](https://www.open-moss.com/) 的开源**多语言微型语音生成模型**。仅包含 **0.1B 参数**，专为**实时语音生成**设计，可直接在 **CPU 上运行（无需 GPU）**，并保持部署栈足够简单，适用于本地演示、网络服务和轻量级产品集成。
+MOSS-TTS-Nano 是由[模思智能](https://www.moss.cn/)与 [OpenMOSS](https://openmoss.ai/) 开源发布的**多语言微型语音生成模型**。仅包含 **0.1B 参数**，专为**实时语音生成**设计，可直接在 **CPU 上运行（无需 GPU）**，并保持部署栈足够简单，适用于本地演示、网络服务和轻量级产品集成。
 
 **从这里开始：** [在线体验](https://huggingface.co/spaces/OpenMOSS-Team/MOSS-TTS-Nano) · [本地运行](#快速开始) · [ONNX CPU 推理](#onnx-cpu-版本) · [模型下载](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Nano) · [微调](finetuning/README_zh.md)
 
@@ -423,7 +422,7 @@ moss-tts-nano serve \
   <img src="./assets/images/moss_tts_family.jpeg" width="85%" />
 </p>
 
-**MOSS-TTS 家族**是 OpenMOSS 开源的语音与声音生成模型系列，面向自然语音、高表现力表达、长文本稳定生成、多说话人交互、音色设计、音效生成以及实时语音响应等任务。
+**MOSS-TTS 家族**是由[模思智能](https://www.moss.cn/)与 [OpenMOSS](https://openmoss.ai/) 开源的语音与声音生成模型系列，面向自然语音、高表现力表达、长文本稳定生成、多说话人交互、音色设计、音效生成以及实时语音响应等任务。
 
 这个系列目前包含以下模型：
 
@@ -458,7 +457,7 @@ moss-tts-nano serve \
 ```bibtex
 @misc{openmoss2026mossttsnano,
   title={MOSS-TTS-Nano},
-  author={OpenMOSS Team},
+  author={OpenMOSS},
   year={2026},
   howpublished={GitHub repository},
   url={https://github.com/OpenMOSS/MOSS-TTS-Nano}
