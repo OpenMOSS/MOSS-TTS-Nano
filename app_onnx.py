@@ -400,9 +400,18 @@ class OnnxRequestRuntimeManager:
     _factory_execution_provider: str = "cpu"
     _factory_text_normalizer_manager: WeTextProcessingManager | None = None
 
-    def __init__(self, default_runtime: OnnxNanoTTSServiceAdapter) -> None:
+    def __init__(
+        self,
+        default_runtime: OnnxNanoTTSServiceAdapter,
+        *,
+        default_cpu_threads: int | None = None,
+    ) -> None:
         self.default_runtime = default_runtime
-        self.default_cpu_threads = max(1, int(os.cpu_count() or 1))
+        self.default_cpu_threads = (
+            max(1, int(default_cpu_threads))
+            if default_cpu_threads is not None and int(default_cpu_threads) > 0
+            else max(1, int(default_runtime.thread_count))
+        )
         self._lock = threading.Lock()
         self._execution_lock = threading.Lock()
         self._cpu_runtimes: dict[int, OnnxNanoTTSServiceAdapter] = {default_runtime.thread_count: default_runtime}
@@ -597,7 +606,13 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     )
     parser.add_argument("--host", type=str, default="localhost")
     parser.add_argument("--port", type=int, default=18083)
-    parser.add_argument("--cpu-threads", type=int, default=max(1, int(os.cpu_count() or 1)))
+    parser.add_argument(
+        "--cpu-threads",
+        "--cpu_threads",
+        dest="cpu_threads",
+        type=int,
+        default=max(1, int(os.cpu_count() or 1)),
+    )
     parser.add_argument(
         "--execution-provider",
         choices=("cpu", "cuda"),
