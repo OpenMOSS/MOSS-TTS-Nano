@@ -246,9 +246,19 @@ T = TypeVar("T")
 
 
 class RequestRuntimeManager:
-    def __init__(self, default_runtime: NanoTTSService) -> None:
+    def __init__(
+        self,
+        default_runtime: NanoTTSService,
+        *,
+        default_cpu_threads: int | None = None,
+    ) -> None:
         self.default_runtime = default_runtime
-        self.default_cpu_threads = max(1, int(os.cpu_count() or 1))
+        fallback_threads = max(1, int(os.cpu_count() or 1))
+        self.default_cpu_threads = (
+            max(1, int(default_cpu_threads))
+            if default_cpu_threads is not None and int(default_cpu_threads) > 0
+            else fallback_threads
+        )
         self._lock = threading.Lock()
         self._cpu_execution_lock = threading.Lock()
         self._cpu_runtime: NanoTTSService | None = None
@@ -2175,10 +2185,11 @@ def _build_app(
     warmup_manager: WarmupManager,
     text_normalizer_manager: WeTextProcessingManager | None,
     root_path: str | None,
+    default_cpu_threads: int | None = None,
 ) -> FastAPI:
     app = FastAPI(title="MOSS-TTS-Nano Demo", root_path=root_path or "")
     stream_jobs = StreamingJobManager()
-    runtime_manager = RequestRuntimeManager(runtime)
+    runtime_manager = RequestRuntimeManager(runtime, default_cpu_threads=default_cpu_threads)
     demo_entries = _load_demo_entries()
     demo_entries_by_id = {demo_entry.demo_id: demo_entry for demo_entry in demo_entries}
 
@@ -2859,6 +2870,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     )
     parser.add_argument("--host", type=str, default="localhost")
     parser.add_argument("--port", type=int, default=18083)
+    parser.add_argument("--cpu-threads", "--cpu_threads", dest="cpu_threads", type=int, default=None)
     parser.add_argument("--share", action="store_true")
     args = parser.parse_args(argv)
 
@@ -2890,7 +2902,13 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     if args.share:
         logging.warning("--share is ignored by the FastAPI-based Nano-TTS app.")
 
-    app = _build_app(runtime, warmup_manager, text_normalizer_manager, root_path)
+    app = _build_app(
+        runtime,
+        warmup_manager,
+        text_normalizer_manager,
+        root_path,
+        default_cpu_threads=args.cpu_threads,
+    )
     uvicorn.run(
         app,
         host=args.host,

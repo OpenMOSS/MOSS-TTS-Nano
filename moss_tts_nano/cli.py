@@ -181,9 +181,11 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     serve_parser.add_argument(
         "--cpu-threads",
+        "--cpu_threads",
+        dest="cpu_threads",
         type=int,
-        default=4,
-        help="ONNX backend only. onnxruntime intra-op thread count.",
+        default=None,
+        help="Default CPU thread count for inference (ONNX defaults to 4; PyTorch defaults to all CPU cores).",
     )
     serve_parser.add_argument(
         "--execution-provider",
@@ -284,7 +286,7 @@ def _run_generate_onnx(args: argparse.Namespace) -> int:
         "--realtime-streaming-decode",
         str(int(bool(args.realtime_streaming_decode))),
         "--cpu-threads",
-        str(args.cpu_threads),
+        str(4 if args.cpu_threads is None else args.cpu_threads),
         "--execution-provider",
         str(args.execution_provider),
         "--max-new-frames",
@@ -362,6 +364,8 @@ def _run_serve_pytorch(args: argparse.Namespace) -> int:
         "--port",
         str(args.port),
     ]
+    if args.cpu_threads is not None:
+        app_argv.extend(["--cpu-threads", str(args.cpu_threads)])
     if args.share:
         app_argv.append("--share")
     app_module.main(app_argv)
@@ -380,7 +384,7 @@ def _run_serve_onnx(args: argparse.Namespace) -> int:
         "--port",
         str(args.port),
         "--cpu-threads",
-        str(args.cpu_threads),
+        str(4 if args.cpu_threads is None else args.cpu_threads),
         "--execution-provider",
         str(args.execution_provider),
         "--max-new-frames",
